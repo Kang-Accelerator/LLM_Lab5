@@ -1,0 +1,22 @@
+{
+  "milestone": 5,
+  "report": "report.md",
+  "curve": "curve.svg",
+  "comparison": "tokens",
+  "hypothesis": "填写优化动机、预期影响和控制变量",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "../m5_baseline"
+    },
+    {
+      "role": "candidate",
+      "path": "../m5_candidate"
+    }
+  ],
+  "samples": [
+    "../m5_baseline_sample.json",
+    "../m5_candidate_sample.json"
+  ],
+  "comparison_explanation": "说明比较方式、具体训练设置与选择原因"
+}
