@@ -10,6 +10,10 @@
 - [tests/adapters.py](tests/adapters.py) 中的原版 BPE 测试入口默认使用增量版，可用 `CS336_BPE_VARIANT=naive` 切换。[tests/test_tokenizer.py](tests/test_tokenizer.py) 按平台加载 Linux 内存测试依赖。[.gitattributes](.gitattributes) 固定测试语料的换行和实验记录的原始字节。
 - [本地实验脚本](m1_local_experiment.py) 用 TinyStories 和 OWT 的片段训练、比较词表并导出 token 数组。[M1 验收报告](tokenizer_lab_code/M1报告.md) 汇总测试、计时和压缩率，并列出模型和校验记录。完整语料训练将在后续实验中补充。
 
+## M2 阶段提交
+
+[layers.py](transformer_lab_code/layers.py) 实现基础层，[attention.py](transformer_lab_code/attention.py) 实现注意力计算、RoPE 旋转和因果掩码，[model.py](transformer_lab_code/model.py) 将它们组装成 Transformer 语言模型。[M2 验收报告](transformer_lab_code/M2报告.md) 记录了阶段测试、资源计算、九组输入形状和 RoPE 相对位置实验。
+
 ## 从哪里开始
 
 作业说明 PDF：[中文翻译版](cs336_assignment1_basics_zh_cn.pdf) · [英文原版](cs336_assignment1_basics.pdf)。阅读时可结合下方各阶段实验说明；本课程的必做与选做范围以五份实验说明为准。

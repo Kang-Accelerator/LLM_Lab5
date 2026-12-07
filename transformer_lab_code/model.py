@@ -22,6 +22,7 @@ class ModelConfig:
     use_norm: bool = True
     ffn_type: str = "swiglu"
     tie_embeddings: bool = False
+    post_norm: bool = False
 
     def __post_init__(self):
         for name in ("vocab_size", "context_length", "d_model", "num_layers", "num_heads", "d_ff"):
@@ -50,7 +51,7 @@ class SiLUFeedForward(nn.Module):
 class TransformerBlock(nn.Module):
     def __init__(self, d_model: int, num_heads: int, d_ff: int, *, context_length: int = 256,
                  rope_theta: float = 10000.0, device=None, dtype=None,
-                 use_rope: bool = True, use_norm: bool = True, ffn_type: str = "swiglu"):
+                 use_rope: bool = True, use_norm: bool = True, ffn_type: str = "swiglu", post_norm: bool = False):
         """PDF transformer_block：直接接收 d_model、num_heads、d_ff。
 
         关键字参数配置位置缓存、设备及 M5 选做；无需先构造 ModelConfig。
@@ -58,6 +59,7 @@ class TransformerBlock(nn.Module):
         super().__init__()
         if ffn_type not in ("swiglu", "silu") or type(d_ff) is not int or d_ff <= 0:
             raise ValueError("ffn_type 应为 swiglu/silu，d_ff 应为正整数")
+        self.post_norm = post_norm
         self.attn = MultiHeadSelfAttention(
             d_model, num_heads, max_seq_len=context_length, theta=rope_theta,
             use_rope=use_rope, device=device, dtype=dtype,
@@ -73,26 +75,30 @@ class TransformerBlock(nn.Module):
         y = x + Attention(RMSNorm₁(x))
         z = y + FFN(RMSNorm₂(y))
         """
-        raise NotImplementedError("TODO T10: TransformerBlock.forward")
+        if self.post_norm:
+            x = self.ln1(x + self.attn(x, token_positions))
+            return self.ln2(x + self.ffn(x))
+        x = x + self.attn(self.ln1(x), token_positions)
+        return x + self.ffn(self.ln2(x))
 
 
 class TransformerLM(nn.Module):
     def __init__(self, vocab_size: int, context_length: int, d_model: int, num_layers: int,
                  num_heads: int, d_ff: int, *, rope_theta: float = 10000.0,
                  device=None, dtype=None, use_rope: bool = True, use_norm: bool = True,
-                 ffn_type: str = "swiglu", tie_embeddings: bool = False):
+                 ffn_type: str = "swiglu", tie_embeddings: bool = False, post_norm: bool = False):
         """PDF transformer_lm：显式接收词表、上下文、层数及 block 参数。"""
         super().__init__()
         self.config = ModelConfig(vocab_size=vocab_size, context_length=context_length, d_model=d_model,
                                   num_layers=num_layers, num_heads=num_heads, d_ff=d_ff, rope_theta=rope_theta,
                                   use_rope=use_rope, use_norm=use_norm, ffn_type=ffn_type,
-                                  tie_embeddings=tie_embeddings)
+                                  tie_embeddings=tie_embeddings, post_norm=post_norm)
         c = self.config
         self.context_length = context_length
         self.token_embeddings = Embedding(c.vocab_size, c.d_model, device, dtype)
         self.layers = nn.ModuleList([
             TransformerBlock(d_model, num_heads, d_ff, context_length=context_length, rope_theta=rope_theta,
-                             device=device, dtype=dtype, use_rope=use_rope, use_norm=use_norm, ffn_type=ffn_type)
+                             device=device, dtype=dtype, use_rope=use_rope, use_norm=use_norm, ffn_type=ffn_type, post_norm=post_norm)
             for _ in range(num_layers)
         ])
         self.ln_final = RMSNorm(c.d_model, device=device, dtype=dtype) if c.use_norm else nn.Identity()
@@ -109,7 +115,10 @@ class TransformerLM(nn.Module):
         """
         if token_ids.shape[-1] > self.context_length or token_ids.shape[-1] == 0:
             raise ValueError("输入长度必须在 [1, context_length] 内")
-        raise NotImplementedError("TODO T11: TransformerLM.forward")
+        x = self.token_embeddings(token_ids)
+        for block in self.layers:
+            x = block(x)
+        return self.lm_head(self.ln_final(x))
 
     def config_dict(self):
         return asdict(self.config)
