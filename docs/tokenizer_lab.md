@@ -182,7 +182,7 @@ uv run pytest tests/test_tokenizer.py
 
 原 `tests/test_tokenizer.py` 使用 Unix `resource`，应在课程 Linux 平台运行；新增 `tokenizer_lab_tests` 可在 Windows/Linux 运行，且不依赖 torch。运行整仓库 pytest 会包含尚未完成的 Transformer 等测试，不是本 milestone 的验收方式。
 
-原 adapter 默认选择 A 版。完成 B 后可设置 `CS336_BPE_VARIANT=incremental` 再运行原 BPE 测试：
+本次实现的 adapter 默认选择 B 版。运行原 BPE 测试时，也可用 `CS336_BPE_VARIANT=incremental` 显式选择 B 版：
 
 该环境变量只影响 adapter；教学 CLI 仍需显式传 `--variant incremental`，直接调用 `api.train_bpe` / `api.train_counts` 则传 `variant="incremental"`。显式传给 adapter 的 `variant=` 优先于环境变量。
 

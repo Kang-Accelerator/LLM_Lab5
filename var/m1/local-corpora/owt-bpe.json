@@ -1,0 +1,11 @@
+{
+  "variant": "incremental",
+  "vocab_size": 32000,
+  "merges": 31743,
+  "input_seconds": 0.21443830000043818,
+  "training_seconds": 26.60997739999948,
+  "debug": false,
+  "input": "var\\m1\\local-corpora\\owt-counts.json",
+  "peak_working_set_bytes": 312369152,
+  "wall_seconds": 27.944116499999836
+}

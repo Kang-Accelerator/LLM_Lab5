@@ -1,0 +1,8 @@
+{
+  "train_documents": 6817,
+  "train_bytes": 33545406,
+  "train_sha256": "71cf64179066e2f3f370900674563162b529e87dd344d076a47c80a1adb4a514",
+  "cache_sha256": "44a9c969e3409ba7a89f5eca9d52f0a1502df3f8646250974bfc2e1b559de3c5",
+  "model_sha256": "6d5438184b11c8478a060ea95ef40e6dc6410df8d60464b6bc2ed08ca5d70328",
+  "valid_sha256": "af2fbdb6095a8e92872aff9c6538de08b4a6d53f6be7ac170b6debca38cb181e"
+}

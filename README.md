@@ -4,6 +4,12 @@
 
 **所有阶段在同一个分支、同一套代码中完成。后面的阶段直接调用你前面写的实现，没有附带前面阶段的答案。** 每完成一个阶段提交一次 Git commit；如需标记提交，可使用 `m1-submission` 等 tag，不必切换 milestone 分支。
 
+## M1 阶段提交
+
+- [naive.py](tokenizer_lab_code/naive.py)、[incremental.py](tokenizer_lab_code/incremental.py) 和 [tokenizer.py](tokenizer_lab_code/tokenizer.py) 分别实现基础 BPE、增量 BPE 和编解码。
+- [tests/adapters.py](tests/adapters.py) 中的原版 BPE 测试入口默认使用增量版，可用 `CS336_BPE_VARIANT=naive` 切换。[tests/test_tokenizer.py](tests/test_tokenizer.py) 按平台加载 Linux 内存测试依赖。[.gitattributes](.gitattributes) 固定测试语料的换行和实验记录的原始字节。
+- [本地实验脚本](m1_local_experiment.py) 用 TinyStories 和 OWT 的片段训练、比较词表并导出 token 数组。[M1 验收报告](tokenizer_lab_code/M1报告.md) 汇总测试、计时和压缩率，并列出模型和校验记录。完整语料训练将在后续实验中补充。
+
 ## 从哪里开始
 
 作业说明 PDF：[中文翻译版](cs336_assignment1_basics_zh_cn.pdf) · [英文原版](cs336_assignment1_basics.pdf)。阅读时可结合下方各阶段实验说明；本课程的必做与选做范围以五份实验说明为准。

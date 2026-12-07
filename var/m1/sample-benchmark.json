@@ -1,0 +1,47 @@
+{
+  "equal": true,
+  "input_seconds": 0.0013667000002897112,
+  "unique_pretokens": 274,
+  "requested_vocab_size": 500,
+  "actual_vocab_size": 500,
+  "debug": false,
+  "trials": [
+    {
+      "repeat": 1,
+      "order": [
+        "naive",
+        "incremental"
+      ],
+      "seconds": {
+        "naive": 0.11061160000008385,
+        "incremental": 0.02050779999990482
+      },
+      "speedup": 5.39363559234034
+    },
+    {
+      "repeat": 2,
+      "order": [
+        "incremental",
+        "naive"
+      ],
+      "seconds": {
+        "incremental": 0.01728279999952065,
+        "naive": 0.11300050000045303
+      },
+      "speedup": 6.5383213370279805
+    },
+    {
+      "repeat": 3,
+      "order": [
+        "naive",
+        "incremental"
+      ],
+      "seconds": {
+        "naive": 0.11130429999957414,
+        "incremental": 0.017617800000152783
+      },
+      "speedup": 6.317718443767604
+    }
+  ],
+  "timing_note": "两版均开启轻量 trace；输入准备时间不计入训练时间"
+}

@@ -1,0 +1,4 @@
+tests/fixtures/*.txt text eol=lf
+tests/fixtures/*.en text eol=lf
+tests/fixtures/*.json text eol=lf
+var/m1/**/*.json -text

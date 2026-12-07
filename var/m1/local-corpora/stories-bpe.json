@@ -1,0 +1,11 @@
+{
+  "variant": "incremental",
+  "vocab_size": 10000,
+  "merges": 9743,
+  "input_seconds": 0.0247388999996474,
+  "training_seconds": 1.6412520000003497,
+  "debug": false,
+  "input": "var\\m1\\local-corpora\\stories-counts.json",
+  "peak_working_set_bytes": 57827328,
+  "wall_seconds": 2.417800299999726
+}

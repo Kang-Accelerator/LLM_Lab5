@@ -5,6 +5,7 @@ from collections.abc import Iterable, Iterator
 import regex
 
 from .common import Pair, validate_special_tokens
+from .naive import merge_sequence
 from .pretokenize import PATTERN, split_special
 
 
@@ -59,7 +60,16 @@ class Tokenizer:
         self.byte_to_id 提供最终 bytes -> ID 映射，可复用 A3。
         不修改词表或 merges；空 bytes 返回空列表。
         """
-        raise NotImplementedError("TODO C1: encode_pretoken")
+        tokens = tuple(bytes([byte]) for byte in raw)
+        while len(tokens) > 1:
+            candidates = (p for p in zip(tokens, tokens[1:]) if p in self.merge_ranks)
+            #如果有多个候选，选择rank最小的
+            best = min(candidates, key=self.merge_ranks.__getitem__, default=None)
+            if best is None:
+                break
+            #如果查到了选好了，调用merge_sequence
+            tokens = merge_sequence(tokens, best)
+        return [self.byte_to_id[t] for t in tokens]
 
     def encode(self, text: str) -> list[int]:
         if not isinstance(text, str):
@@ -79,7 +89,9 @@ class Tokenizer:
         不能逐个 token 解码，因为一个汉字/emoji 的字节可能分布在多个 token 中。
         空输入返回空字符串；未知 ID 抛出 KeyError，不要静默丢弃。
         """
-        raise NotImplementedError("TODO C2: decode")
+        #b"".join(...) 把查到的字节按原顺序连起来,b""空字节
+        #字节可能分布在多个 token 中，所以要拼起来
+        return b"".join(self.vocab[i] for i in ids).decode("utf-8", errors="replace")
 
     def encode_iterable(self, iterable: Iterable[str]) -> Iterator[int]:
         """教师提供：逐项编码、逐项产出，不一次性读入全部输入。

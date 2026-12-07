@@ -1,0 +1,8 @@
+{
+  "unique_pretokens": 15026,
+  "pretoken_occurrences": 8082554,
+  "input_seconds": 7.155944800000725,
+  "output": "var\\m1\\local-corpora\\stories-counts.json",
+  "peak_working_set_bytes": 129982464,
+  "wall_seconds": 7.919261400000323
+}

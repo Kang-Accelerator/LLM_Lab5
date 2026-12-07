@@ -1,0 +1,8 @@
+{
+  "unique_pretokens": 175007,
+  "pretoken_occurrences": 6958753,
+  "input_seconds": 6.5171769999997196,
+  "output": "var\\m1\\local-corpora\\owt-counts.json",
+  "peak_working_set_bytes": 195948544,
+  "wall_seconds": 7.9745614000003116
+}

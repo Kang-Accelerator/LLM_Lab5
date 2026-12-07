@@ -658,7 +658,7 @@ def run_train_bpe(
     """
     from tokenizer_lab_code.api import train_bpe
 
-    variant = kwargs.pop("variant", os.environ.get("CS336_BPE_VARIANT", "naive"))
+    variant = kwargs.pop("variant", os.environ.get("CS336_BPE_VARIANT", "incremental"))
     return train_bpe(input_path, vocab_size, special_tokens, variant=variant, **kwargs)
 
 

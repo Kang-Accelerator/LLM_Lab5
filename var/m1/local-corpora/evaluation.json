@@ -1,0 +1,90 @@
+{
+  "stories": {
+    "vocab_size": 10000,
+    "merges": 9743,
+    "max_bytes": 17,
+    "longest_examples": [
+      "b' enthusiastically'"
+    ],
+    "government_tokens": [
+      "b' go'",
+      "b'ver'",
+      "b'n'",
+      "b'ment'"
+    ],
+    "validation": {
+      "stories": {
+        "docs": 10,
+        "bytes": 11497,
+        "tokens": 2831,
+        "bytes_per_token": 4.0611091487107025,
+        "encode_seconds": 0.025633899999775167
+      },
+      "owt": {
+        "docs": 10,
+        "bytes": 39459,
+        "tokens": 11586,
+        "bytes_per_token": 3.405748316934231,
+        "encode_seconds": 0.08851739999954589
+      }
+    }
+  },
+  "owt": {
+    "vocab_size": 32000,
+    "merges": 31743,
+    "max_bytes": 64,
+    "longest_examples": [
+      "b'----------------------------------------------------------------'",
+      "b'________________________________________________________________'"
+    ],
+    "government_tokens": [
+      "b' government'"
+    ],
+    "validation": {
+      "stories": {
+        "docs": 10,
+        "bytes": 11497,
+        "tokens": 2920,
+        "bytes_per_token": 3.9373287671232875,
+        "encode_seconds": 0.026898000000073807
+      },
+      "owt": {
+        "docs": 10,
+        "bytes": 39459,
+        "tokens": 8781,
+        "bytes_per_token": 4.493679535360437,
+        "encode_seconds": 0.11149199999999837
+      }
+    }
+  },
+  "owt-first10k": {
+    "vocab_size": 10000,
+    "merges": 9743,
+    "max_bytes": 16,
+    "longest_examples": [
+      "b' representatives'",
+      "b'----------------'",
+      "b'________________'"
+    ],
+    "government_tokens": [
+      "b' government'"
+    ],
+    "validation": {
+      "stories": {
+        "docs": 10,
+        "bytes": 11497,
+        "tokens": 3166,
+        "bytes_per_token": 3.631396083385976,
+        "encode_seconds": 0.027985400000034133
+      },
+      "owt": {
+        "docs": 10,
+        "bytes": 39459,
+        "tokens": 9930,
+        "bytes_per_token": 3.973716012084592,
+        "encode_seconds": 0.09310290000030363
+      }
+    }
+  },
+  "vocab_overlap": 7131
+}

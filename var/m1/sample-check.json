@@ -1,0 +1,23 @@
+{
+  "equal": true,
+  "input_seconds": 0.013783600000351726,
+  "unique_pretokens": 274,
+  "requested_vocab_size": 500,
+  "actual_vocab_size": 500,
+  "debug": true,
+  "trials": [
+    {
+      "repeat": 1,
+      "order": [
+        "naive",
+        "incremental"
+      ],
+      "seconds": {
+        "naive": 0.11651699999947596,
+        "incremental": 0.44794760000058886
+      },
+      "speedup": 0.2601130132169986
+    }
+  ],
+  "timing_note": "debug=true 包含全量校验成本，不可作为优化加速比"
+}

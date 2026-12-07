@@ -1,4 +1,4 @@
-"""B 版：以 pre-token 为单位做局部更新；复用已完成的 A 版函数。"""
+"""增量版 BPE。用索引找到包含当前字节对的词，只更新这些词的统计。"""
 
 from collections import Counter
 
@@ -10,12 +10,12 @@ PairIndex = dict[Pair, set[int]]
 
 
 def build_index(words: list[Word]) -> PairIndex:
-    """TODO B1：返回 pair -> 包含该 pair 的 word_id 集合。
-
-    word_id 是 words 的下标。同一 word 中出现多次，只登记一次 ID。
-    可调用 adjacent_pairs；不得修改 words。
-    """
-    raise NotImplementedError("TODO B1: build_index")
+    """B1：记录每个相邻字节对出现在哪些词里。"""
+    index = {}
+    for word_id, word in enumerate(words):
+        for pair in adjacent_pairs(word.tokens):
+            index.setdefault(pair, set()).add(word_id)
+    return index
 
 
 def update_counts(
@@ -24,21 +24,24 @@ def update_counts(
     after: Counter[Pair],
     frequency: int,
 ) -> None:
-    """TODO B2：原地更新全局统计，反映一个 word 合并前后的变化。
-
-    before/after 是该 word 未乘 frequency 的局部计数。
-    其他 word 的贡献必须保留；删除归零项；不能留下负数或修改 before/after。
-    """
-    raise NotImplementedError("TODO B2: update_counts")
+    """B2：把这个词合并前后的计数差，按它在语料中的出现次数计入总数。"""
+    for pair in before.keys() | after.keys():
+        pair_counts[pair] += (after[pair] - before[pair]) * frequency
+        if pair_counts[pair] == 0:
+            del pair_counts[pair]
 
 
 def update_index(index: PairIndex, word_id: int, before: Counter[Pair], after: Counter[Pair]) -> None:
-    """TODO B3：原地更新该 word 的 pair 出现索引。
-
-    索引记录存在性，不是次数。仍然存在的 pair 保留 ID，消失的删除，新增的加入。
-    保留其他 word 的 ID；删除空集合。不能修改 before/after。
-    """
-    raise NotImplementedError("TODO B3: update_index")
+    """B3：从索引中移除消失的字节对，为新出现的字节对登记这个词。"""
+    #表示以前有现在消失的对
+    for pair in before.keys() - after.keys():
+        index[pair].remove(word_id)
+        if not index[pair]:
+            #从索引中删除
+            del index[pair]
+    for pair in after.keys() - before.keys():
+        #新出现的对
+        index.setdefault(pair, set()).add(word_id)
 
 
 def assert_consistent(words: list[Word], counts: Counter[Pair], index: PairIndex) -> None:

@@ -131,7 +131,7 @@ uv run python -m tokenizer_lab_code.cli train --cache var/m1/tinystories-counts.
 |---|---|---|
 | 教学 CLI `train` | `--variant naive` | `--variant incremental` |
 | `api.train_bpe` / `api.train_counts` | `variant="naive"` | `variant="incremental"` |
-| 原测试 `tests.adapters.run_train_bpe` | 默认 A；或环境变量 `CS336_BPE_VARIANT=naive` | 环境变量 `CS336_BPE_VARIANT=incremental` |
+| 原测试 `tests.adapters.run_train_bpe` | 环境变量 `CS336_BPE_VARIANT=naive` | 本次实现默认 B，也可设置 `CS336_BPE_VARIANT=incremental` |
 
 **环境变量只影响原测试 adapter，不改变 CLI 或直接调用 API 的默认值。** CLI/API 未指定时仍默认 A。adapter 显式传入 `variant=` 时优先于环境变量。编码时无需再选 A/B，直接加载对应模型文件即可。
 
