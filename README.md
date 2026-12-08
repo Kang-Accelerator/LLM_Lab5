@@ -14,6 +14,10 @@
 
 [layers.py](transformer_lab_code/layers.py) 实现基础层，[attention.py](transformer_lab_code/attention.py) 实现注意力计算、RoPE 旋转和因果掩码，[model.py](transformer_lab_code/model.py) 将它们组装成 Transformer 语言模型。[M2 验收报告](transformer_lab_code/M2报告.md) 记录了阶段测试、资源计算、九组输入形状和 RoPE 相对位置实验。
 
+## M3 阶段提交
+
+[losses.py](training_lab_code/losses.py) 实现稳定交叉熵，[optimizer.py](training_lab_code/optimizer.py) 实现 AdamW、学习率日程与全局梯度裁剪。[M3 验收报告](training_lab_code/M3报告.md) 记录了手算对照、学习率实验及验收结果。
+
 ## 从哪里开始
 
 作业说明 PDF：[中文翻译版](cs336_assignment1_basics_zh_cn.pdf) · [英文原版](cs336_assignment1_basics.pdf)。阅读时可结合下方各阶段实验说明；本课程的必做与选做范围以五份实验说明为准。

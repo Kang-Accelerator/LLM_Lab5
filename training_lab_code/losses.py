@@ -16,8 +16,15 @@ def cross_entropy(logits, targets):
     flat_targets = targets.reshape(-1).long()
     if not flat_targets.numel():
         raise ValueError("不能对空 batch 计算损失")
-    mean_loss = None
-    raise NotImplementedError("TODO O1: cross_entropy — 计算 mean_loss")
+    # dim=-1 表示每道题只在自己的候选词里找最大值。
+    row_max = flat_logits.amax(dim=-1, keepdim=True)
+    shifted = flat_logits - row_max
+
+    exp_scores = shifted.exp()
+    total = exp_scores.sum(dim=-1)
+    correct_score = target_scores(shifted, flat_targets)
+    loss_per_token = total.log() - correct_score
+    mean_loss = loss_per_token.mean()
     return mean_loss
 
 
