@@ -1,0 +1,46 @@
+{
+  "stories": {
+    "longest_bytes": 15,
+    "longest_examples": [
+      "b' accomplishment'",
+      "b' disappointment'",
+      "b' responsibility'"
+    ],
+    "validation": {
+      "stories": {
+        "documents": 10,
+        "bytes": 10908,
+        "tokens": 2697,
+        "bytes_per_token": 4.044493882091213
+      },
+      "owt": {
+        "documents": 10,
+        "bytes": 50590,
+        "tokens": 14831,
+        "bytes_per_token": 3.411098375025285
+      }
+    }
+  },
+  "owt": {
+    "longest_bytes": 64,
+    "longest_examples": [
+      "b'----------------------------------------------------------------'",
+      "b'\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82'"
+    ],
+    "validation": {
+      "stories": {
+        "documents": 10,
+        "bytes": 10908,
+        "tokens": 2797,
+        "bytes_per_token": 3.899892742223811
+      },
+      "owt": {
+        "documents": 10,
+        "bytes": 50590,
+        "tokens": 11211,
+        "bytes_per_token": 4.512532334314512
+      }
+    }
+  },
+  "vocab_overlap": 7319
+}

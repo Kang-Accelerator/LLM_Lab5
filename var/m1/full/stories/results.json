@@ -1,0 +1,28 @@
+{
+  "workers": 4,
+  "target_vocab_size": 10000,
+  "special_token": "<|endoftext|>",
+  "unique_pretokens": 59933,
+  "pretoken_seconds": 44.96520140000007,
+  "counts_sha256": "f790d6505237f2b71f8ffe266cb62a56afcd2de61ac64f39a9eb1de0ffe09a0b",
+  "train_seconds": 6.428321900000128,
+  "model_sha256": "79ebe84558cf9ca83d35fb44b21584a43a42f7e96a0cd227d432cb3798add286",
+  "vocab_size": 10000,
+  "merges": 9743,
+  "valid": {
+    "bytes": 22502601,
+    "tokens": 5465883,
+    "sha256": "de4f13cb853596c26b26e09bc673c772f7cc1c4ccf28d7a62200d08d2702e544",
+    "source_sha256": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d",
+    "bytes_per_token": 4.116919626709902,
+    "seconds": 3.2762821999999687
+  },
+  "train": {
+    "bytes": 2227753162,
+    "tokens": 541229347,
+    "sha256": "1edf409861d6cff6b7cb03edf2aef6064b55ee44d7aec66f8d12f0d87e14486e",
+    "source_sha256": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443",
+    "bytes_per_token": 4.116098238848826,
+    "seconds": 134.14526490000003
+  }
+}

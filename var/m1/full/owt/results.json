@@ -1,0 +1,30 @@
+{
+  "workers": 4,
+  "target_vocab_size": 32000,
+  "special_token": "<|endoftext|>",
+  "unique_pretokens": 6601892,
+  "pretoken_seconds": 255.23900060000005,
+  "pretoken_sampled_peak_rss": 991182848,
+  "counts_sha256": "671d746b88f4164050e4a8464bdbd73fd80ff3c352535963d0373b1c60b79d08",
+  "train_seconds": 67.2984254999999,
+  "train_sampled_peak_rss": 1479221248,
+  "model_sha256": "3b10e70eb095a2df71c95f4c9d0b104b17e99890fa9c8277232c2f06c7f5c3d9",
+  "vocab_size": 32000,
+  "merges": 31743,
+  "valid": {
+    "bytes": 289998753,
+    "tokens": 66401098,
+    "sha256": "790608f76176937b62205e24b718d3d19d3f5a738ea7fa3506b4c759e16ce5b9",
+    "source_sha256": "2406f278e71829d273b315e9b403285baea7022b26a96d2728dd8b776ea40660",
+    "bytes_per_token": 4.367378879789006,
+    "seconds": 28.363321799999994
+  },
+  "train": {
+    "bytes": 11920511059,
+    "tokens": 2727120452,
+    "sha256": "ab123bfe39a53c4e9ebea072426b1ee14a970dc5e0251ebda838e1de698f39b0",
+    "source_sha256": "bbeb7f291a981ecfd5cf44b84d0f654b9e96c53dff99f2556b7d2cccaf8c1918",
+    "bytes_per_token": 4.37109811202428,
+    "seconds": 1171.4742454999998
+  }
+}

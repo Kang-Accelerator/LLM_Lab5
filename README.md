@@ -8,7 +8,7 @@
 
 - [naive.py](tokenizer_lab_code/naive.py)、[incremental.py](tokenizer_lab_code/incremental.py) 和 [tokenizer.py](tokenizer_lab_code/tokenizer.py) 分别实现基础 BPE、增量 BPE 和编解码。
 - [tests/adapters.py](tests/adapters.py) 中的原版 BPE 测试入口默认使用增量版，可用 `CS336_BPE_VARIANT=naive` 切换。[tests/test_tokenizer.py](tests/test_tokenizer.py) 按平台加载 Linux 内存测试依赖。[.gitattributes](.gitattributes) 固定测试语料的换行和实验记录的原始字节。
-- [本地实验脚本](m1_local_experiment.py) 用 TinyStories 和 OWT 的片段训练、比较词表并导出 token 数组。[M1 验收报告](tokenizer_lab_code/M1报告.md) 汇总测试、计时和压缩率，并列出模型和校验记录。完整语料训练将在后续实验中补充。
+- [本地实验脚本](m1_local_experiment.py) 用 TinyStories 和 OWT 的片段训练、比较词表并导出 token 数组。[M1 验收报告](tokenizer_lab_code/M1报告.md) 汇总测试、计时和压缩率，并列出模型和校验记录。完整语料实验由 [m1_full_experiment.py](m1_full_experiment.py) 和 [m1_full_train.cpp](m1_full_train.cpp) 完成，包含 TinyStories 10K、OWT 32K 词表训练和全量编码。[实验记录](var/m1/full/)保留了校验清单和评估结果。
 
 ## M2 阶段提交
 
