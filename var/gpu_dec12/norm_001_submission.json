@@ -1,0 +1,26 @@
+{
+  "milestone": 5,
+  "report": "../../training_lab_code/M5报告.md",
+  "curve": "norm_001_tokens.svg",
+  "comparison": "tokens",
+  "hypothesis": "At equal token count, pre-norm yields lower validation loss than post-norm or no normalization.",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "m4_pilot"
+    },
+    {
+      "role": "candidate",
+      "path": "post_norm_001"
+    },
+    {
+      "role": "candidate",
+      "path": "no_norm_001"
+    }
+  ],
+  "samples": [
+    "m4_pilot/sample.json",
+    "post_norm_001/sample.json",
+    "no_norm_001/sample.json"
+  ]
+}

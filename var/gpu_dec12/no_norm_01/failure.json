@@ -1,0 +1,5 @@
+{
+  "status": "diverged",
+  "completed_steps": 53,
+  "reason": "梯度范数非有限；停止更新以便排查"
+}

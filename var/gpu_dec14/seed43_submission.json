@@ -1,0 +1,21 @@
+{
+  "milestone": 5,
+  "report": "../../training_lab_code/M5报告.md",
+  "curve": "seed43_tokens.svg",
+  "comparison": "tokens",
+  "hypothesis": "第二个训练种子下，RoPE 仍能降低验证交叉熵。",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "rope43"
+    },
+    {
+      "role": "candidate",
+      "path": "nope43"
+    }
+  ],
+  "samples": [
+    "rope43/sample.json",
+    "nope43/sample.json"
+  ]
+}

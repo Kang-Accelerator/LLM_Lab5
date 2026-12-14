@@ -1,5 +1,7 @@
 # 从分词器到语言模型：五阶段实验
 
+本项目基于 [JLiu-1 的课程框架](https://github.com/JLiu-1/CS336-assignment1/tree/3b966875aabed4e4996b805ea4b40194c7da9978)。公开副本保留各阶段的提交顺序与实验结果，删除了个人信息，并更新了报告中的提交编号。训练数据和个人检查点保留在本地。
+
 本仓库是基于 Stanford CS336 Assignment 1 的课程版。你将补齐关键算法，逐步得到一个可以训练、恢复和生成文本的语言模型。Python/PyTorch 的工程框架、测试接线、数据管理和日志工具已经提供。课程平台已经配置环境，无需重新安装。
 
 **所有阶段在同一个分支、同一套代码中完成。后面的阶段直接调用你前面写的实现，没有附带前面阶段的答案。** 每完成一个阶段提交一次 Git commit；如需标记提交，可使用 `m1-submission` 等 tag，不必切换 milestone 分支。
@@ -23,6 +25,14 @@
 [data.py](training_lab_code/data.py) 构造错开一位的输入和目标，[student.py](training_lab_code/student.py) 实现梯度累积、参数更新和验证损失加权，[sampling.py](generation_lab_code/sampling.py) 实现温度采样和 top-p 筛选。[M4 报告](training_lab_code/M4报告.md) 记录了 TinyStories 上 500 步 GPU 训练、验证曲线和故事续写。
 
 [实验清单](var/gpu_dec12/m4_submission.json) 对应的配置、日志和样本已随代码保存。完整验收还需本地检查点 `var/gpu_dec12/m4_pilot/last.pt`，模型权重和训练数据未纳入 Git。
+
+## M5 阶段提交
+
+[M5 优化研究报告](training_lab_code/M5报告.md) 汇总了两个随机种子下的 RoPE 对照、学习率与归一化实验、结构与推理效率测试，以及 TinyStories 和 OWT 的原规模训练。
+
+- [m5_extra.py](m5_extra.py) 配置并运行训练对照，[m5_windows.py](m5_windows.py) 预取和核对固定种子的训练窗口。
+- [m5_fast.py](m5_fast.py) 为原规模训练启用融合注意力和编译，[m5_inference.py](m5_inference.py) 测试 KV cache、融合注意力和编译前向，[m5_cross_eval.py](m5_cross_eval.py) 在相同文本上比较每字节预测代价。
+- 位置编码主实验的清单分别对应[种子 42](var/gpu_dec12/m5_submission.json)和[种子 43](var/gpu_dec14/seed43_submission.json)。仓库保留配置、指标、曲线和生成样本。复核完整实验清单还需要各运行目录中的本地检查点 `last.pt`。
 
 ## 从哪里开始
 

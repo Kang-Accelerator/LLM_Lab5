@@ -1,0 +1,12 @@
+{
+  "status": "paused",
+  "step": 7,
+  "tokens": 57344,
+  "wall_seconds": 2.342687072999979,
+  "val_loss": 2.568905702559121e+28,
+  "val_step": 7,
+  "val_tokens": 131072,
+  "perplexity": 5.54062238439351e+34,
+  "tokens_per_second": 24477.874429283842,
+  "peak_cuda_bytes": 976735232
+}

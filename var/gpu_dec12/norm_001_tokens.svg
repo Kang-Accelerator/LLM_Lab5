@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="526" viewBox="0 0 900 526">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="14" fill="#172033">
+<text x="70" y="30" font-size="21">Validation loss   /   peak LR 0.001</text>
+<path d="M80 380.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="385.0">1.646</text>
+<text x="60.0" y="410">0</text>
+<path d="M80 316.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="321.0">4.167</text>
+<text x="212.0" y="410">8.2e+05</text>
+<path d="M80 252.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="257.0">6.687</text>
+<text x="364.0" y="410">1.6e+06</text>
+<path d="M80 188.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="193.0">9.208</text>
+<text x="516.0" y="410">2.5e+06</text>
+<path d="M80 124.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="129.0">11.729</text>
+<text x="668.0" y="410">3.3e+06</text>
+<path d="M80 60.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="65.0">14.249</text>
+<text x="820.0" y="410">4.1e+06</text>
+<text x="400" y="435">tokens</text>
+<polyline points="80.00,187.23 232.00,327.86 384.00,341.24 536.00,347.36 688.00,350.13 840.00,351.32" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="80" y="465" fill="#2563eb">Pre-Norm</text>
+<polyline points="80.00,187.24 232.00,328.49 384.00,342.71 536.00,348.37 688.00,351.00 840.00,352.17" fill="none" stroke="#dc2626" stroke-width="2"/>
+<text x="80" y="487" fill="#dc2626">Post-Norm</text>
+<polyline points="80.00,86.67 232.00,330.74 384.00,343.35 536.00,348.79 688.00,351.92 840.00,353.33" fill="none" stroke="#059669" stroke-width="2"/>
+<text x="80" y="509" fill="#059669">No Norm</text>
+</g></svg>

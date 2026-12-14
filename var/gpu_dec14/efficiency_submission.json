@@ -1,0 +1,26 @@
+{
+  "milestone": 5,
+  "report": "../../training_lab_code/M5报告.md",
+  "curve": "efficiency_tokens.svg",
+  "comparison": "tokens",
+  "hypothesis": "低精度或一次处理完整批次可以提高训练吞吐，比较等量 token 的质量和显存。",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "base"
+    },
+    {
+      "role": "candidate",
+      "path": "bf16"
+    },
+    {
+      "role": "candidate",
+      "path": "single_batch"
+    }
+  ],
+  "samples": [
+    "base/sample.json",
+    "bf16/sample.json",
+    "single_batch/sample.json"
+  ]
+}

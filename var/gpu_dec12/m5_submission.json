@@ -1,0 +1,12 @@
+{
+  "milestone": 5,
+  "report": "../../training_lab_code/M5报告.md",
+  "curve": "m5_curve.svg",
+  "comparison": "tokens",
+  "hypothesis": "在相同训练 token 数下，使用 RoPE 可降低最终验证损失。",
+  "runs": [
+    {"role": "baseline", "path": "m5_baseline"},
+    {"role": "candidate", "path": "m5_no_rope"}
+  ],
+  "samples": ["m5_baseline/sample.json", "m5_no_rope/sample.json"]
+}

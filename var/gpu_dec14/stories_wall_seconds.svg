@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="482" viewBox="0 0 900 482">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="14" fill="#172033">
+<text x="70" y="30" font-size="21">Validation loss</text>
+<path d="M80 380.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="385.0">0.605</text>
+<text x="60.0" y="410">0</text>
+<path d="M80 316.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="321.0">2.488</text>
+<text x="212.0" y="410">1.2e+02</text>
+<path d="M80 252.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="257.0">4.372</text>
+<text x="364.0" y="410">2.4e+02</text>
+<path d="M80 188.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="193.0">6.256</text>
+<text x="516.0" y="410">3.6e+02</text>
+<path d="M80 124.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="129.0">8.140</text>
+<text x="668.0" y="410">4.7e+02</text>
+<path d="M80 60.0 H840" stroke="#e2e8f0"/>
+<text x="15" y="65.0">10.024</text>
+<text x="820.0" y="410">5.9e+02</text>
+<text x="400" y="435">wall_seconds</text>
+<polyline points="82.22,86.67 128.79,330.00 164.60,338.44 200.86,341.61 237.06,343.89 273.60,345.42 310.01,346.67 346.23,347.60 382.45,348.47 418.69,349.22 456.98,349.76 496.39,350.47 536.57,351.01 576.59,351.41 616.37,351.84 654.89,352.24 691.01,352.61 728.24,352.87 765.40,353.07 802.25,353.19 840.00,353.33" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="80" y="465" fill="#2563eb">stories</text>
+</g></svg>

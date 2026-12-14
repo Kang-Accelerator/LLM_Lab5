@@ -1,0 +1,55 @@
+NVIDIA GeForce RTX 4090
+Starting post_norm_01
+step=100 tokens=819200 train=5.8755 valid=5.8285
+step=200 tokens=1638400 train=5.7976 valid=5.8161
+step=300 tokens=2457600 train=5.7805 valid=5.8048
+step=400 tokens=3276800 train=5.8046 valid=5.7999
+step=500 tokens=4096000 train=5.8734 valid=5.7968
+{'status': 'complete', 'step': 500, 'tokens': 4096000, 'wall_seconds': 59.061423015999026, 'val_loss': 5.796840742230415, 'val_step': 500, 'val_tokens': 131072, 'perplexity': 329.2577050692681, 'tokens_per_second': 69351.52915110838, 'peak_cuda_bytes': 914553856}
+Starting no_norm_01
+Traceback (most recent call last):
+  File "./highlr.py", line 28, in <module>
+    summary = run(config_file,"data",out,device="cuda")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./lab_tools/train.py", line 150, in run
+    loss = float(train_step(model, optimizer, batches, tc.max_grad_norm, tc.precision))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./training_lab_code/student.py", line 35, in train_step
+    clip_gradients(model.parameters(), max_norm)
+  File "<env>/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "./training_lab_code/optimizer.py", line 88, in clip_gradients
+    raise FloatingPointError("梯度范数非有限；停止更新以便排查")
+FloatingPointError: 梯度范数非有限；停止更新以便排查
+Starting pre_norm_1
+step=100 tokens=819200 train=5.0571 valid=4.9825
+step=200 tokens=1638400 train=4.6812 valid=4.7072
+step=300 tokens=2457600 train=4.4404 valid=4.4579
+step=400 tokens=3276800 train=4.2931 valid=4.3081
+step=500 tokens=4096000 train=4.2499 valid=4.1643
+{'status': 'complete', 'step': 500, 'tokens': 4096000, 'wall_seconds': 60.07850114899884, 'val_loss': 4.164294872432947, 'val_step': 500, 'val_tokens': 131072, 'perplexity': 64.34729339237126, 'tokens_per_second': 68177.46650905348, 'peak_cuda_bytes': 1015146496}
+Starting post_norm_1
+step=100 tokens=819200 train=5.8799 valid=5.8385
+step=200 tokens=1638400 train=5.8456 valid=5.9170
+step=300 tokens=2457600 train=5.7848 valid=5.8100
+step=400 tokens=3276800 train=5.8074 valid=5.8031
+step=500 tokens=4096000 train=5.8749 valid=5.8011
+{'status': 'complete', 'step': 500, 'tokens': 4096000, 'wall_seconds': 62.257474553000065, 'val_loss': 5.801114596426487, 'val_step': 500, 'val_tokens': 131072, 'perplexity': 330.66791586477495, 'tokens_per_second': 65791.29701949374, 'peak_cuda_bytes': 1118065664}
+Starting no_norm_1
+Traceback (most recent call last):
+  File "./highlr.py", line 28, in <module>
+    summary = run(config_file,"data",out,device="cuda")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./lab_tools/train.py", line 150, in run
+    loss = float(train_step(model, optimizer, batches, tc.max_grad_norm, tc.precision))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./training_lab_code/student.py", line 35, in train_step
+    clip_gradients(model.parameters(), max_norm)
+  File "<env>/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "./training_lab_code/optimizer.py", line 88, in clip_gradients
+    raise FloatingPointError("梯度范数非有限；停止更新以便排查")
+FloatingPointError: 梯度范数非有限；停止更新以便排查
+All trials processed

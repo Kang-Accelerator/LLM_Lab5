@@ -1,0 +1,31 @@
+{
+  "milestone": 5,
+  "report": "../../training_lab_code/M5报告.md",
+  "curve": "architecture_tokens.svg",
+  "comparison": "tokens",
+  "hypothesis": "SwiGLU 门控在相近参数量下能降低验证损失，共享权重和改变深宽比可能影响收敛速度。",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "base"
+    },
+    {
+      "role": "candidate",
+      "path": "silu"
+    },
+    {
+      "role": "candidate",
+      "path": "shared"
+    },
+    {
+      "role": "candidate",
+      "path": "deep"
+    }
+  ],
+  "samples": [
+    "base/sample.json",
+    "silu/sample.json",
+    "shared/sample.json",
+    "deep/sample.json"
+  ]
+}

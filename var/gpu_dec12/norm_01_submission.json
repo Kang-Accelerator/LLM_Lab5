@@ -1,0 +1,25 @@
+{
+  "milestone": 5,
+  "report": "../../training_lab_code/M5报告.md",
+  "curve": "norm_01_tokens.svg",
+  "comparison": "tokens",
+  "hypothesis": "提高峰值学习率后，Pre-Norm 相比 Post-Norm 仍能利用上下文，验证损失更低。",
+  "runs": [
+    {
+      "role": "baseline",
+      "path": "lr_01"
+    },
+    {
+      "role": "candidate",
+      "path": "post_norm_01"
+    }
+  ],
+  "samples": [
+    "generation_check/lr_01_prompt1.json",
+    "generation_check/lr_01_prompt2.json",
+    "generation_check/lr_01_prompt3.json",
+    "generation_check/post_norm_01_prompt1.json",
+    "generation_check/post_norm_01_prompt2.json",
+    "generation_check/post_norm_01_prompt3.json"
+  ]
+}

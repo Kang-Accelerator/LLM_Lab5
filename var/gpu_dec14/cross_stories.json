@@ -1,0 +1,16 @@
+{
+  "stories": {
+    "documents": 512,
+    "bytes": 98304,
+    "tokens": 24880,
+    "bits_per_byte": 0.5177330726505565,
+    "prefix_hash": "63b099837aa0d58768529d4462ed96856927971d5b2fcf774012a446f2d58fae"
+  },
+  "owt": {
+    "documents": 512,
+    "bytes": 98296,
+    "tokens": 32270,
+    "bits_per_byte": 3.462963543896,
+    "prefix_hash": "1725483b603a234128ee19895d6a9d8a5dad99b44618b5cef8f74c0cd87185e4"
+  }
+}
