@@ -18,6 +18,12 @@
 
 [losses.py](training_lab_code/losses.py) 实现稳定交叉熵，[optimizer.py](training_lab_code/optimizer.py) 实现 AdamW、学习率日程与全局梯度裁剪。[M3 验收报告](training_lab_code/M3报告.md) 记录了手算对照、学习率实验及验收结果。
 
+## M4 阶段提交
+
+[data.py](training_lab_code/data.py) 构造错开一位的输入和目标，[student.py](training_lab_code/student.py) 实现梯度累积、参数更新和验证损失加权，[sampling.py](generation_lab_code/sampling.py) 实现温度采样和 top-p 筛选。[M4 报告](training_lab_code/M4报告.md) 记录了 TinyStories 上 500 步 GPU 训练、验证曲线和故事续写。
+
+[实验清单](var/gpu_dec12/m4_submission.json) 对应的配置、日志和样本已随代码保存。完整验收还需本地检查点 `var/gpu_dec12/m4_pilot/last.pt`，模型权重和训练数据未纳入 Git。
+
 ## 从哪里开始
 
 作业说明 PDF：[中文翻译版](cs336_assignment1_basics_zh_cn.pdf) · [英文原版](cs336_assignment1_basics.pdf)。阅读时可结合下方各阶段实验说明；本课程的必做与选做范围以五份实验说明为准。

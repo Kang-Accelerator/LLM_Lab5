@@ -1,0 +1,8 @@
+{
+  "milestone": 4,
+  "report": "../../training_lab_code/M4报告.md",
+  "curve": "m4_curve.svg",
+  "runs": [{"role": "pilot", "path": "m4_pilot"}],
+  "verification": "../m4_checks/verification.json",
+  "samples": ["m4_pilot/sample.json"]
+}
